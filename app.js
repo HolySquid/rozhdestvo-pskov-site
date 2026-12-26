@@ -29,6 +29,9 @@ const art = {
   'чеканка': box('#172b5a', `<polygon points="${rays(8, 78, 38).split(' ').map(p => p.split(',').map(v => +v + 50).join(',')).join(' ')}" fill="#f6c453"/><g fill="none" stroke="#a8761a" stroke-width="3">${[0, 45, 90, 135].map(a => `<path d="M100 38V162" transform="rotate(${a} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="30" fill="#f6c453" stroke="#a8761a" stroke-width="3"/>${Array.from({ length: 12 }, (_, i) => `<circle cx="${(100 + 21 * Math.cos(i * Math.PI / 6)).toFixed(1)}" cy="${(100 + 21 * Math.sin(i * Math.PI / 6)).toFixed(1)}" r="2.6" fill="#a8761a"/>`).join('')}<circle cx="100" cy="100" r="8" fill="#a8761a"/>`),
 };
 
+const strip = a => a && a.length ? `<div class="strip">${a.map(([f, x]) => img(f, x)).join('')}</div>` : '';
+const next = (p, e) => `<nav class="next" aria-label="Другие страницы"><div class="in btns"><a class="btn line" href="${url('')}">На главную</a><a class="btn" href="${url(p)}">${t(e['название'])}, ${t(e['дата'])}</a></div></nav>`;
+
 const G = S['главная'], Q = S['квест'], F = S['фестиваль'], C = S['контакты'];
 
 const header = p => `<header class="top"><a class="logo" href="${url('')}" aria-label="На главную">${star}<span>${t(G['заголовок'])}</span></a>
@@ -47,6 +50,7 @@ const pages = {
   home: () => `<section class="split"><div><h1>${t(G['заголовок'])}</h1><p>${t(G['текст'])}</p></div>${img(G['фото'], 'Колядовщик с рождественской звездой', false)}</section>
 <section class="doors">${[[Q, 'quest', 'Как играть'], [F, 'festival', 'Что будет на фестивале']].map(([e, p, m]) =>
     `<a href="${url(p)}"><b>${t(e['дата'])}</b><h2>${t(e['название'])}</h2><span>${t(e['время'])}, ${t(e['место'])}</span><p>${t(e['кратко'])}</p><span class="more">${m}</span></a>`).join('')}</section>
+${strip(G['лента'])}
 <section class="sec"><div class="in two"><div><h2>${t(G['связка'])}</h2><p>${t(G['связка_текст'])}</p></div>
 <ul class="dates">${G['даты'].map(([d, h, x]) => `<li><b>${t(d)}</b><span class="t">${t(h)}</span><p>${t(x)}</p></li>`).join('')}</ul></div></section>`,
 
@@ -64,16 +68,19 @@ ${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) 
 <div><h3>${t(Q['приз'])}</h3><p>${t(Q['приз_текст'])}</p></div>
 <div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div>
 ${img('jbl.webp', 'Колонка ' + Q['приз'])}</div></section>
-<section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>`,
+<section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>
+${next('festival', F)}`,
 
   festival: () => `<section class="split red"><div><h1>${t(F['название'])}</h1><div class="when">${t(F['дата'])}, ${t(F['время'])}<br>${t(F['место'])}</div><p>${t(F['лид'])}</p>
 <div class="btns"><a class="btn" href="#program" data-scroll="program">Программа</a><a class="btn line" href="#place" data-scroll="place">Как найти</a></div></div>${img(F['фото'], 'Ансамбль Селиверстовы с гуслями', false)}</section>
 <section class="sec"><div class="in"><h2>Четыре мастер-класса</h2><p style="margin-top:16px">${t(F['мастер_классы_кто'])}</p>
 <div class="crafts">${F['мастер_классы'].map(([k, n]) => `<div>${art[k] || ''}<h3>${t(n)}</h3></div>`).join('')}</div></div></section>
 <section class="sec frost"><div class="in"><h2>Чем ещё заняться</h2><div class="zones">${F['зоны'].map(([a, b]) => `<div><h3>${t(a)}</h3><p>${t(b)}</p></div>`).join('')}</div></div></section>
+${strip(F['лента'])}
 <section class="sec dark" id="program"><div class="in"><h2>Программа на сцене</h2><ol class="prog">${F['программа'].map(([a, b, n, v, f]) =>
-    `<li class="${esc(v)}"><time>${esc(a)}–${esc(b)}</time><h3>${t(n)}</h3>${f ? img(f, n) : ''}</li>`).join('')}</ol></div></section>
-<section class="place" id="place"><div>${img('fjord-logo.webp', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>`,
+    `<li class="${esc(v)}"><time>${esc(a)}–${esc(b)}</time><h3>${t(n)}</h3>${f ? `<div class="ph">${[].concat(f).map(x => img(x, n)).join('')}</div>` : ''}</li>`).join('')}</ol></div></section>
+<section class="place" id="place"><div>${img('fjord-logo.webp', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>
+${next('quest', Q)}`,
 };
 
 const root = document.getElementById('app');
