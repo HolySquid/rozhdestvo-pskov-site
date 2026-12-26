@@ -136,7 +136,7 @@ details p{padding:0 40px 24px 0;color:var(--soft)}
 
 .strip{display:flex;gap:6px;background:#fff;height:clamp(240px,29vw,460px);padding:6px 0}
 .strip img{flex:1.5 1 0;width:0;height:100%;object-fit:cover;object-position:50% 38%}
-.strip img[src*="bayan"]{flex-grow:1}.strip img[src*="star"]{flex-grow:.62;object-position:50% 38%}.strip img[src*="vertep-night"]{object-position:0 50%}
+.strip img[src*="bayan"]{flex-grow:1}.strip img[src*="star"]{flex-grow:.62;object-position:50% 38%}.strip img[src*="lucky"]{object-position:50% 68%}
 .next{background:#fff;padding:clamp(32px,4vw,56px) var(--pad)}
 .next .btn.line:hover{background:var(--frost)}
 
