@@ -65,6 +65,7 @@ a{color:inherit}
 .orgs{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;columns:auto;margin-bottom:34px;font-weight:600}
 .orgs li{display:flex;align-items:center;gap:12px}
 .orgs img{height:60px;width:auto;background:#fff;padding:8px 12px;border-radius:4px}
+.orgs img[src*="eparhia"]{height:92px;padding:6px}
 /* главная: два события */
 .doors{display:grid;grid-template-columns:1fr 1fr}
 .doors a{display:grid;align-content:start;gap:16px;padding:clamp(36px,5vw,72px) var(--pad);background:var(--night);color:#fff;text-decoration:none}
