@@ -54,6 +54,17 @@ a{color:inherit}
 
 .split h1{font-size:clamp(40px,5.6vw,84px)}
 @media(max-width:860px){.split h1{font-size:clamp(38px,10.5vw,72px)}}
+/* квест: рисованная сцена */
+.scene>img{object-position:100% 100%}
+.scene::after{content:none}
+.scene{align-items:center}
+.scene>div{padding-block:56px 130px}
+.scene p{max-width:29ch}
+.scene .btns{max-width:460px}
+@media(max-width:860px){.scene{display:block;min-height:0}.scene>div{padding-block:36px 44px}.scene>img{position:static;height:86vw;max-height:520px}.scene p{max-width:44ch}}
+.orgs{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;columns:auto;margin-bottom:34px;font-weight:600}
+.orgs li{display:flex;align-items:center;gap:12px}
+.orgs img{height:60px;width:auto;background:#fff;padding:8px 12px;border-radius:4px}
 /* главная: два события */
 .doors{display:grid;grid-template-columns:1fr 1fr}
 .doors a{display:grid;align-content:start;gap:16px;padding:clamp(36px,5vw,72px) var(--pad);background:var(--night);color:#fff;text-decoration:none}

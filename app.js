@@ -35,12 +35,12 @@ const header = p => `<header class="top"><a class="logo" href="${url('')}" aria-
 <a href="${url('quest')}"${p === 'quest' ? ' aria-current="page"' : ''}>Квест</a><a href="${url('festival')}"${p === 'festival' ? ' aria-current="page"' : ''}>Фестиваль</a></header>`;
 
 const footer = p => {
-  const list = p === 'quest' ? S['партнёры_квеста'] : S['партнёры_фестиваля'];
   const tel = C['телефон'], vk = safe(C['вк']);
   return `<footer><div class="in"><div><h2>Есть вопросы?</h2>
 <p>${tel ? `<a href="tel:${esc(tel.replace(/[^+\d]/g, ''))}">${esc(tel)}</a>` : 'Телефон <span class="tbd">уточняется</span>'}</p>
 <p>${vk ? `<a href="${vk}" target="_blank" rel="noopener">Группа во ВКонтакте</a>` : 'Группа во ВКонтакте <span class="tbd">уточняется</span>'}</p></div>
-<div><h2>${list.length > 1 ? 'Организаторы и партнёры' : 'Организатор и партнёр'}</h2><ul>${[S['организатор'], ...list].map(x => `<li>${t(x)}</li>`).join('')}</ul></div></div></footer>`;
+<div><h2>Организаторы</h2><ul class="orgs">${S['организаторы'].map(([n, l, cap]) => `<li>${l ? img(l, cap ? '' : n) : ''}${!l || cap ? `<span>${t(n)}</span>` : ''}</li>`).join('')}</ul>
+${p === 'quest' ? '' : `<h2>Участники и партнёры фестиваля</h2><ul>${S['участники_фестиваля'].map(x => `<li>${t(x)}</li>`).join('')}</ul>`}</div></div></footer>`;
 };
 
 const pages = {
@@ -50,15 +50,15 @@ const pages = {
 <section class="sec"><div class="in two"><div><h2>${t(G['связка'])}</h2><p>${t(G['связка_текст'])}</p></div>
 <ul class="dates">${G['даты'].map(([d, h, x]) => `<li><b>${t(d)}</b><span class="t">${t(h)}</span><p>${t(x)}</p></li>`).join('')}</ul></div></section>`,
 
-  quest: () => `<section class="cover">${img(Q['фото'], 'Псковский кремль зимним вечером', false)}<div><div class="in"><h1>${t(Q['название'])}</h1>
+  quest: () => `<section class="cover${Q['фото'].endsWith('.svg') ? ' scene' : ''}">${img(Q['фото'], 'Псков, вид на кремль', false)}<div><div class="in"><h1>${t(Q['название'])}</h1>
 <div class="when">${t(Q['дата'])}, ${t(Q['время'])}</div><p>${t(Q['лид'])}</p>
-<div class="btns">${btn(Q['регистрация'], 'Зарегистрироваться', 'Регистрация скоро откроется')}<a class="btn line" href="#map" data-scroll="map">Карта и адреса</a></div></div></div></section>
+<div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="#map" data-scroll="map">Карта и адреса</a></div>${Q['автор_фото'] ? `<small>Фото: ${t(Q['автор_фото'])}</small>` : ''}</div></div></section>
 <section class="sec"><div class="in"><h2>Как играть</h2><ol class="steps">${Q['шаги'].map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol><div class="tag">${t(Q['хештег'])}</div></div></section>
 <div class="pics">${img('vertep-night.webp', 'Вертеп у входа в храм вечером')}${img('vertep-day.webp', 'Вертеп рядом с храмом')}${img('vertep-in.webp', 'Вертеп под ёлкой внутри храма')}</div>
 <section class="sec frost" id="map"><div class="in two"><div><h2>Где искать</h2><p>Порядок любой. Если точки на карте не видны, открой ссылку в браузере, а не в приложении.</p>
 <div class="btns">${safe(Q['карта']) ? btn(Q['карта'], 'Открыть карту', '') : ''}</div></div>
 ${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><b>${t(n)}</b>${t(a)}</li>`).join('')}</ul>`
-    : `<div class="empty"><h3>Карта и адреса храмов скоро появятся</h3><p>Опубликуем их здесь до старта ${t(Q['дата'])}.</p></div>`}</div></section>
+    : `<div class="empty"><h3>Совсем скоро здесь появится карта</h3><p>Откроем все точки до старта ${t(Q['дата'])}. Следи за новостями в группе ВКонтакте.</p></div>`}</div></section>
 <section class="sec dark"><div class="in prize"><div class="txt"><h2>Что можно получить</h2>
 <div><h3>${t(Q['подарки'])}</h3><p>${t(Q['подарки_текст'])}</p></div>
 <div><h3>${t(Q['приз'])}</h3><p>${t(Q['приз_текст'])}</p></div>
@@ -73,7 +73,7 @@ ${img('jbl.webp', 'Колонка ' + Q['приз'])}</div></section>
 <section class="sec frost"><div class="in"><h2>Чем ещё заняться</h2><div class="zones">${F['зоны'].map(([a, b]) => `<div><h3>${t(a)}</h3><p>${t(b)}</p></div>`).join('')}</div></div></section>
 <section class="sec dark" id="program"><div class="in"><h2>Программа на сцене</h2><ol class="prog">${F['программа'].map(([a, b, n, v, f]) =>
     `<li class="${esc(v)}"><time>${esc(a)}–${esc(b)}</time><h3>${t(n)}</h3>${f ? img(f, n) : ''}</li>`).join('')}</ol></div></section>
-<section class="place" id="place"><div>${img('fjord-logo.webp', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>Псков, ${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>`,
+<section class="place" id="place"><div>${img('fjord-logo.webp', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>`,
 };
 
 const root = document.getElementById('app');
