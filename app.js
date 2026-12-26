@@ -79,7 +79,7 @@ ${next('festival', F)}`,
 ${strip(F['лента'])}
 <section class="sec dark" id="program"><div class="in"><h2>Программа на сцене</h2><ol class="prog">${F['программа'].map(([a, b, n, v, f]) =>
     `<li class="${esc(v)}"><time>${esc(a)}–${esc(b)}</time><h3>${t(n)}</h3>${f ? `<div class="ph">${[].concat(f).map(x => img(x, n)).join('')}</div>` : ''}</li>`).join('')}</ol></div></section>
-<section class="place" id="place"><div>${img('fjord-logo.webp', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>
+<section class="place" id="place"><div>${img('fjord-logo.svg', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>
 ${next('quest', Q)}`,
 };
 
