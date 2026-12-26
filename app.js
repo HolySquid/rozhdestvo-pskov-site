@@ -13,12 +13,13 @@ const btn = (link, text, wait, cls = '') => safe(link)
   ? `<a class="btn ${cls}" href="${safe(link)}" target="_blank" rel="noopener">${text}</a>`
   : `<span class="btn off">${wait}</span>`;
 
-// Звезда колядовщиков: знак сайта
+// Лучи для рисунка чеканки
 const rays = (n, R, r, a = 0) => Array.from({ length: n * 2 }, (_, i) => {
   const k = i % 2 ? r : R, w = Math.PI * i / n + a;
   return `${(50 + k * Math.sin(w)).toFixed(1)},${(50 - k * Math.cos(w)).toFixed(1)}`;
 }).join(' ');
-const star = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${rays(8, 49, 24, Math.PI / 8)}" fill="#f6c453"/><polygon points="${rays(8, 48, 27)}" fill="#5b7fd0"/><circle cx="50" cy="50" r="21" fill="#f6c453"/><polygon points="50,33 67,50 50,67 33,50" fill="#b52b27"/></svg>`;
+// Вифлеемская звезда: знак сайта
+const star = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50L55.4 37.1L70.5 29.5Z" fill="#f6c453"/><path d="M50 50L70.5 29.5L62.9 44.6Z" fill="#d99a2b"/><path d="M50 50L62.9 55.4L70.5 70.5Z" fill="#f6c453"/><path d="M50 50L70.5 70.5L55.4 62.9Z" fill="#d99a2b"/><path d="M50 50L44.6 62.9L29.5 70.5Z" fill="#f6c453"/><path d="M50 50L29.5 70.5L37.1 55.4Z" fill="#d99a2b"/><path d="M50 50L37.1 44.6L29.5 29.5Z" fill="#f6c453"/><path d="M50 50L29.5 29.5L44.6 37.1Z" fill="#d99a2b"/><path d="M50 50L44.6 37.1L50.0 1.0Z" fill="#ffe7ad"/><path d="M50 50L50.0 1.0L55.4 37.1Z" fill="#f6c453"/><path d="M50 50L62.9 44.6L99.0 50.0Z" fill="#ffe7ad"/><path d="M50 50L99.0 50.0L62.9 55.4Z" fill="#f6c453"/><path d="M50 50L55.4 62.9L50.0 99.0Z" fill="#ffe7ad"/><path d="M50 50L50.0 99.0L44.6 62.9Z" fill="#f6c453"/><path d="M50 50L37.1 55.4L1.0 50.0Z" fill="#ffe7ad"/><path d="M50 50L1.0 50.0L37.1 44.6Z" fill="#f6c453"/></svg>`;
 
 // Рисунки мастер-классов
 const box = (bg, inner) => `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/>${inner}</svg>`;
