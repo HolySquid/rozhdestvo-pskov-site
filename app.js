@@ -43,7 +43,7 @@ const footer = p => {
 <p>${tel ? `<a href="tel:${esc(tel.replace(/[^+\d]/g, ''))}">${esc(tel)}</a>` : 'Телефон <span class="tbd">уточняется</span>'}</p>
 <p>${vk ? `<a href="${vk}" target="_blank" rel="noopener">Группа во ВКонтакте</a>` : 'Группа во ВКонтакте <span class="tbd">уточняется</span>'}</p></div>
 <div><h2>Организаторы</h2><ul class="orgs">${S['организаторы'].map(([n, l, cap]) => `<li>${l ? img(l, cap ? '' : n) : ''}${!l || cap ? `<span>${t(n)}</span>` : ''}</li>`).join('')}</ul>
-${p === 'quest' ? '' : `<h2>Участники и партнёры фестиваля</h2><ul>${S['участники_фестиваля'].map(x => `<li>${t(x)}</li>`).join('')}</ul>`}</div></div></footer>`;
+${p === 'quest' ? '' : `<h2>Участники и партнёры фестиваля</h2><ul>${S['участники_фестиваля'].map(x => `<li>${t(x)}</li>`).join('')}</ul>`}</div>${S['метрика'] ? '<p class="cookie">Сайт использует cookie и Яндекс Метрику, чтобы считать посещения. Cookie можно отключить в настройках браузера.</p>' : ''}</div></footer>`;
 };
 
 const pages = {
@@ -93,4 +93,18 @@ root.addEventListener('click', e => {
   const a = e.target.closest('[data-scroll]');
   if (a) { e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 });
+
+// Яндекс Метрика: работает только на slovo-pskov.ru и только если указан номер
+const metrika = String(S['метрика'] || '').replace(/\D/g, '');
+if (metrika && /(^|\.)slovo-pskov\.ru$/.test(location.hostname)) {
+  window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const s = document.createElement('script'); s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrika; document.head.append(s);
+  window.ym(+metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'), goal = h === safe(S['квест']['анкета']) ? 'anketa' : h === safe(S['квест']['карта']) ? 'karta' : h.startsWith('tel:') ? 'phone' : h === safe(S['контакты']['вк']) ? 'vk' : '';
+    if (goal) window.ym(+metrika, 'reachGoal', goal);
+  });
+}
 }
