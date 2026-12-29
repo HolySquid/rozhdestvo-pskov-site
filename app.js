@@ -66,6 +66,8 @@ ${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) 
 <section class="sec dark"><div class="in prize"><div class="txt"><h2>Что можно получить</h2>
 <div><h3>${t(Q['подарки'])}</h3><p>${t(Q['подарки_текст'])}</p></div>
 <div><h3>${t(Q['приз'])}</h3><p>${t(Q['приз_текст'])}</p></div>
+<ul class="more">${(Q['призы_ещё'] || []).map(([n, s]) => `<li><h3>${t(n)}</h3><b>${t(s)}</b></li>`).join('')}</ul>
+<p>${t(Q['розыгрыш'])}</p>
 <div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div>
 ${img('jbl.webp', 'Колонка ' + Q['приз'])}</div></section>
 <section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>
