@@ -35,7 +35,7 @@ const next = (p, e) => `<nav class="next" aria-label="Другие страни�
 const G = S['главная'], Q = S['квест'], F = S['фестиваль'], C = S['контакты'];
 
 const header = p => `<header class="top"><a class="logo" href="${url('')}" aria-label="На главную">${star}<span>${t(G['заголовок'])}</span></a>
-<a href="${url('quest')}"${p === 'quest' ? ' aria-current="page"' : ''}>Квест</a><a href="${url('festival')}"${p === 'festival' ? ' aria-current="page"' : ''}>Фестиваль</a></header>`;
+<nav class="menu" aria-label="Разделы">${[['', 'Главная'], ['quest', 'Квест'], ['festival', 'Фестиваль']].map(([k, n]) => `<a href="${url(k)}"${(k ? p === k : p !== 'quest' && p !== 'festival') ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>`;
 
 const footer = p => {
   const tel = C['телефон'], vk = safe(C['вк']);
