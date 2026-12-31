@@ -63,13 +63,11 @@ ${strip(G['лента'])}
 <div class="btns">${safe(Q['карта']) ? btn(Q['карта'], 'Открыть карту', '') : ''}</div></div>
 ${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><b>${t(n)}</b>${t(a)}</li>`).join('')}</ul>`
     : `<div class="empty"><h3>Карта появится ${t(Q['карта_когда'])}</h3><p>Здесь будут все точки и адреса. Загляни накануне квеста.</p></div>`}</div></section>
-<section class="sec dark"><div class="in prize"><div class="txt"><h2>Что можно получить</h2>
+<section class="sec dark"><div class="in prize"><h2>Что можно получить</h2>
 <div><h3>${t(Q['подарки'])}</h3><p>${t(Q['подарки_текст'])}</p></div>
-<div><h3>${t(Q['приз'])}</h3><p>${t(Q['приз_текст'])}</p>${img('jbl.webp', 'Колонка ' + Q['приз']).replace('<img', '<img class="jm"')}</div>
-<ul class="more">${(Q['призы_ещё'] || []).map(([n, s, pic]) => `<li>${pic ? img(pic, n + ', ' + s) : ''}<h3>${t(n)}</h3><b>${t(s)}</b></li>`).join('')}</ul>
-<p>${t(Q['розыгрыш'])}</p>
-<div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div>
-${img('jbl.webp', 'Колонка ' + Q['приз'])}</div></section>
+<div><h3>${t(Q['суперпризы_заголовок'])}</h3><p>${t(Q['розыгрыш'])}</p>
+<ul class="more">${Q['суперпризы'].map(([n, s, pic]) => `<li>${img(pic, n)}<h4>${t(n)}</h4><b>${t(s)}</b></li>`).join('')}</ul></div>
+<div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div></section>
 <section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>
 ${next('festival', F)}`,
 
