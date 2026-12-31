@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 Golos,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.when,.doors b,.dates b{font-variant-numeric:lining-nums}
+h1,h2,h3,.when,.doors b{font-variant-numeric:lining-nums}
 h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.015em}
 h2{font-size:clamp(34px,4.4vw,56px)}
@@ -74,28 +74,28 @@ a{color:inherit}
 .doors a{display:grid;align-content:start;gap:16px;padding:clamp(36px,5vw,72px) var(--pad);background:var(--night);color:#fff;text-decoration:none}
 .doors a+a{background:var(--red)}
 .doors b{font:800 clamp(38px,5vw,68px)/1 Alegreya,serif;color:var(--gold)}
-.doors .more{justify-self:start;margin-top:10px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.doors a:hover .more{color:var(--gold)}
+.doors .btn{justify-self:start;margin-top:10px}
+.doors a:hover .btn{background:#ffd87f}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,88px);align-items:start}
 .two>div:first-child{display:grid;gap:20px}
-.dates{margin:0;padding:0;list-style:none}
-.dates li{display:grid;grid-template-columns:9em 1fr;gap:4px 20px;padding:20px 0;border-top:2px solid var(--frost)}
-.dates li:first-child{border-top:0;padding-top:4px}
-.dates b{font:800 26px/1.2 Alegreya,serif;color:var(--red)}
-.dates span.t{font-weight:600}
-.dates p{grid-column:2;color:var(--soft)}
+.link{display:grid;gap:18px}
 
 /* квест */
 .steps{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(24px,4vw,56px)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-content:start}
 .steps li::before{content:counter(s);grid-row:1/3;font:800 58px/.8 Alegreya,serif;color:var(--red);font-variant-numeric:lining-nums}
 .steps p{color:var(--soft)}
-.tag{margin-top:44px;font:800 clamp(30px,5vw,60px)/1 Alegreya,serif;color:var(--blue)}
+.tagrow{margin-top:44px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.copy{border:0;font:600 17px/1.2 Golos,sans-serif;cursor:pointer;background:var(--blue);color:#fff}.copy:hover{background:var(--night)}
+.tag{font:800 clamp(30px,5vw,60px)/1 Alegreya,serif;color:var(--blue)}
 .frost{background:var(--frost)}
 .dark{background:var(--night);color:#fff}
-.churches{margin:0;padding:0;list-style:none;columns:2;column-gap:40px}
-.churches li{break-inside:avoid;padding:14px 0;border-bottom:1px solid #b9c6e2}
-.churches b{display:block}
+.churches{margin:0;padding:0;list-style:none}
+.churches li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #b9c6e2}
+.churches b{display:block}.churches .btn{flex:none;min-height:48px;padding:8px 18px}
+.help{grid-column:1/-1;background:#fff;padding:24px 28px;border-radius:6px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}.help p{margin-top:6px}
+.done{padding:16px 18px;background:rgb(255 255 255/.14);border-radius:6px}
+.dock{display:none}
 .empty{background:#fff;padding:28px;display:grid;gap:10px;justify-items:start}
 .pics{display:grid;grid-template-columns:1.78fr 1.5fr .75fr;height:clamp(200px,29vw,440px)}
 .pics img{width:100%;height:100%;object-fit:cover}
@@ -129,7 +129,7 @@ details p{padding:0 40px 24px 0;color:var(--soft)}
 .prog h3{font-size:clamp(24px,2.7vw,34px)}
 .prog .ph{display:flex;gap:10px;height:clamp(260px,27vw,370px)}
 .prog .ph img{flex:1 1 0;width:0;height:100%;object-fit:cover;object-position:50% 34%}
-.prog .ph img[src*="choir"]{flex-grow:1.4}.prog .ph img[src*="lucky"]{object-position:50% 72%}.prog .ph img[src*="duo"]{object-position:50% 60%}
+.prog .ph img[src*="choir"]{flex-grow:1.4}.prog .ph img[src*="golovach"]{object-position:50% 100%}.prog .ph img[src*="lucky"]{object-position:50% 72%}.prog .ph img[src*="duo"]{object-position:50% 60%}
 .prog .караоке{min-height:52px;color:#b9c8ec}
 .prog .караоке h3{font:400 17px/1.4 Golos,sans-serif}
 .prog .розыгрыш{background:var(--gold);color:var(--ink);margin:0 calc(var(--pad)*-.35);padding:0 calc(var(--pad)*.35);border:0}
@@ -154,7 +154,7 @@ footer ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
 footer li{padding:5px 0;break-inside:avoid}
 footer p+p{margin-top:8px}
 footer .cookie{grid-column:1/-1;font-size:14px;color:#c9d5ee}
-footer a{display:inline-block;padding:8px 0}
+footer a{display:inline-flex;align-items:center;min-height:48px}
 
 @media(max-width:860px){
  .split,.doors,.two,.place,footer .in{grid-template-columns:minmax(0,1fr)}
@@ -170,12 +170,19 @@ footer a{display:inline-block;padding:8px 0}
  .prog .розыгрыш{padding-block:16px}
 }
 @media(max-width:700px){.top{gap:10px;height:68px;padding-inline:12px}.menu{flex:1;gap:6px}.menu a{flex:1 1 auto;justify-content:center;padding:0 8px;min-height:48px;font-size:17px}.top .logo{margin-right:0}.top .logo span{display:none}}
+@media(max-width:700px){
+ .dock:not([hidden]){display:block;position:fixed;inset:auto 0 0;z-index:6;background:var(--night);color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgb(16 30 66/.25)}
+ .dock>div{display:flex;gap:10px}.dock .btn{flex:1;justify-content:center;text-align:center;padding:8px 10px}
+ .has-dock footer{padding-bottom:110px}
+ .prog .номер{grid-template-columns:minmax(0,1fr) 40vw;gap:4px 14px;padding:14px 0;align-items:start}
+ .prog .номер .ph{grid-column:2;grid-row:1/3;display:block;height:30vw;margin:0}.prog .номер .ph img{width:100%;height:100%;border-radius:4px}.prog .номер .ph img+img{display:none}
+ .prog .номер h3{font-size:21px}.prog .номер:not(:has(.ph)) h3{grid-column:1/-1}
+}
 @media(max-width:640px){.prize .more{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){
  body{font-size:16px}
  .top .logo span{display:none}
- .churches,footer ul{columns:1}
- .dates li{grid-template-columns:1fr}.dates p{grid-column:1}
+ footer ul{columns:1}
  .strip{height:auto;flex-wrap:wrap}.strip img{flex:1 1 40%;height:52vw}.strip img[src*="star"]{flex:1 1 100%;height:88vw}
  .pics{height:auto;grid-template-columns:1fr 1fr}.pics img{height:52vw}.pics img:first-child{grid-column:1/3}.pics img:last-child{object-position:50% 70%}
  .btns .btn{width:100%;justify-content:center;text-align:center}

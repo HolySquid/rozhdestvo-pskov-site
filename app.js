@@ -13,6 +13,13 @@ const btn = (link, text, wait, cls = '') => safe(link)
   ? `<a class="btn ${cls}" href="${safe(link)}" target="_blank" rel="noopener">${text}</a>`
   : `<span class="btn off">${wait}</span>`;
 
+// Что показывать после квеста: анкета закрывается сама в срок из content.js
+const now = Date.now(), after = d => d && now >= Date.parse(d);
+const closed = after(S['квест']['анкета_закрыть']), over = after(S['квест']['розыгрыш_прошёл']);
+const form = (cls = '') => closed ? '<span class="btn off">Анкета закрыта</span>' : btn(S['квест']['анкета'], 'Заполнить анкету', 'Анкета скоро откроется', cls);
+const onMap = q => `https://yandex.ru/maps/?text=${encodeURIComponent(q)}`;
+const telHref = s => 'tel:' + esc(String(s).replace(/[^+\d]/g, ''));
+
 // Звезда колядовщиков: знак сайта
 const rays = (n, R, r, a = 0) => Array.from({ length: n * 2 }, (_, i) => {
   const k = i % 2 ? r : R, w = Math.PI * i / n + a;
@@ -49,27 +56,29 @@ ${p === 'quest' ? '' : `<h2>Участники и партнёры фестив�
 const pages = {
   home: () => `<section class="split"><div><h1>${t(G['заголовок'])}</h1><p>${t(G['текст'])}</p></div>${img(G['фото'], 'Колядовщик с рождественской звездой', false)}</section>
 <section class="doors">${[[Q, 'quest', 'Как играть'], [F, 'festival', 'Что будет на фестивале']].map(([e, p, m]) =>
-    `<a href="${url(p)}"><b>${t(e['дата'])}</b><h2>${t(e['название'])}</h2><span>${t(e['время'])}, ${t(e['место'])}</span><p>${t(e['кратко'])}</p><span class="more">${m}</span></a>`).join('')}</section>
+    `<a href="${url(p)}"><b>${t(e['дата'])}</b><h2>${t(e['название'])}</h2><span>${t(e['время'])}, ${t(e['место'])}</span><p>${t(e['кратко'])}</p><span class="btn">${m}</span></a>`).join('')}</section>
 ${strip(G['лента'])}
-<section class="sec"><div class="in two"><div><h2>${t(G['связка'])}</h2><p>${t(G['связка_текст'])}</p></div>
-<ul class="dates">${G['даты'].map(([d, h, x]) => `<li><b>${t(d)}</b><span class="t">${t(h)}</span><p>${t(x)}</p></li>`).join('')}</ul></div></section>`,
+<section class="sec"><div class="in link"><h2>${t(G['связка'])}</h2><p>${t(G['связка_текст'])}</p></div></section>`,
 
   quest: () => `<section class="cover${Q['фото'].endsWith('.svg') ? ' scene' : ''}">${img(Q['фото'], 'Псков, вид на кремль', false)}<div><div class="in"><h1>${t(Q['название'])}</h1>
 <div class="when">${t(Q['дата'])}, ${t(Q['время'])}</div><p>${t(Q['лид'])}</p>
-<div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="#map" data-scroll="map">Карта и адреса</a></div>${Q['автор_фото'] ? `<small>Фото: ${t(Q['автор_фото'])}</small>` : ''}</div></div></section>
-<section class="sec"><div class="in"><h2>Как играть</h2><ol class="steps">${Q['шаги'].map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol><div class="tag">${t(Q['хештег'])}</div></div></section>
+${closed ? `<p class="done"><b>${over ? 'Квест завершён, спасибо всем!' : 'Квест завершён'}</b>${over ? '' : `<br>${t(Q['розыгрыш'])}`}</p><div class="btns"><a class="btn" href="${url('festival')}">О фестивале</a></div>`
+  : `<div class="btns"><a class="btn" href="#map" data-scroll="map">Карта и адреса</a>${form('line')}</div>`}${Q['автор_фото'] ? `<small>Фото: ${t(Q['автор_фото'])}</small>` : ''}</div></div></section>
+<section class="sec"><div class="in"><h2>Как играть</h2><ol class="steps">${Q['шаги'].map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol><div class="tagrow"><div class="tag">${t(Q['хештег'])}</div><button class="btn copy" type="button" data-copy="${esc(Q['хештег'])}">Скопировать хештег</button></div></div></section>
 <div class="pics">${img('vertep-night.webp', 'Вертеп у входа в храм вечером')}${img('vertep-day.webp', 'Вертеп рядом с храмом')}${img('vertep-in.webp', 'Вертеп под ёлкой внутри храма')}</div>
 <section class="sec frost" id="map"><div class="in two"><div><h2>Где искать</h2><p>Порядок любой. Если точки на карте не видны, открой ссылку в браузере, а не в приложении.</p>
-<div class="btns">${safe(Q['карта']) ? btn(Q['карта'], 'Открыть карту', '') : ''}</div></div>
-${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><b>${t(n)}</b>${t(a)}</li>`).join('')}</ul>`
-    : `<div class="empty"><h3>Карта появится ${t(Q['карта_когда'])}</h3><p>Здесь будут все точки и адреса. Загляни накануне квеста.</p></div>`}</div></section>
+${safe(Q['карта']) ? `<div class="btns">${btn(Q['карта'], 'Открыть карту', '')}</div>` : ''}</div>
+${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><div><b>${t(n)}</b>${t(a)}</div><a class="btn line" href="${esc(onMap('Псков, ' + a))}" target="_blank" rel="noopener" aria-label="${plain(n)} на карте">На карте</a></li>`).join('')}</ul>`
+    : `<div class="empty"><h3>Карта появится ${t(Q['карта_когда'])}</h3><p>Здесь будут все точки и адреса. Загляни накануне квеста.</p></div>`}
+${Q['телефон_на_маршруте'] || safe(C['вк']) ? `<div class="help"><div><h3>Не нашёл вертеп?</h3><p>${Q['телефон_на_маршруте'] ? 'Позвони или напиши' : 'Напиши'} нам, подскажем.</p></div><div class="btns">${Q['телефон_на_маршруте'] ? `<a class="btn" href="${telHref(Q['телефон_на_маршруте'])}">Позвонить</a>` : ''}${safe(C['вк']) ? `<a class="btn${Q['телефон_на_маршруте'] ? ' line' : ''}" href="${safe(C['вк'])}" target="_blank" rel="noopener">Написать в ВК</a>` : ''}</div></div>` : ''}</div></section>
 <section class="sec dark"><div class="in prize"><h2>Что можно получить</h2>
 <div><h3>${t(Q['подарки'])}</h3><p>${t(Q['подарки_текст'])}</p></div>
 <div><h3>${t(Q['суперпризы_заголовок'])}</h3><p>${t(Q['розыгрыш'])}</p>
 <ul class="more">${Q['суперпризы'].map(([n, s, pic]) => `<li>${img(pic, n)}<h4>${t(n)}</h4><b>${t(s)}</b></li>`).join('')}</ul></div>
-<div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${btn(Q['анкета'], 'Заполнить анкету', 'Анкета скоро откроется')}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div></section>
+<div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${form()}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div></section>
 <section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>
-${next('festival', F)}`,
+${next('festival', F)}
+${closed ? '' : `<div class="dock" hidden><div>${safe(Q['карта']) ? btn(Q['карта'], 'Карта', '') : '<a class="btn" href="#map" data-scroll="map">Карта</a>'}${form('line')}</div></div>`}`,
 
   festival: () => `<section class="split red"><div><h1>${t(F['название'])}</h1><div class="when">${t(F['дата'])}, ${t(F['время'])}<br>${t(F['место'])}</div><p>${t(F['лид'])}</p>
 <div class="btns"><a class="btn" href="#program" data-scroll="program">Программа</a><a class="btn line" href="#place" data-scroll="place">Как найти</a></div></div>${img(F['фото'], 'Ансамбль Селиверстовы с гуслями', false)}</section>
@@ -79,17 +88,31 @@ ${next('festival', F)}`,
 ${strip(F['лента'])}
 <section class="sec dark" id="program"><div class="in"><h2>Программа на сцене</h2><ol class="prog">${F['программа'].map(([a, b, n, v, f]) =>
     `<li class="${esc(v)}"><time>${esc(a)}–${esc(b)}</time><h3>${t(n)}</h3>${f ? `<div class="ph">${[].concat(f).map(x => img(x, n)).join('')}</div>` : ''}</li>`).join('')}</ol></div></section>
-<section class="place" id="place"><div>${img('fjord-logo.svg', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>
+<section class="place" id="place"><div>${img('fjord-logo.svg', 'Фьорд плаза').replace('<img', '<img class="fl"')}<h2>${t(F['место'])}</h2><p>${F['адрес'] ? t(F['адрес']) : 'адрес <span class="tbd">уточняется</span>'}</p><p>${t(F['дата'])}, ${t(F['время'])}</p><div class="btns"><a class="btn" href="${esc(onMap('Псков, ' + (F['адрес_для_карты'] || F['адрес'])))}" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div></div>${img('fjord.webp', 'Новогодняя ёлка в ТДЦ «Фьорд»')}</section>
 ${next('quest', Q)}`,
 };
 
 const root = document.getElementById('app');
-const show = p => { root.innerHTML = header(p) + `<main>${pages[p]()}</main>` + footer(p); };
+// Нижняя панель на телефоне: появляется, когда кнопки первого экрана ушли вверх
+const dock = () => {
+  const d = root.querySelector('.dock'), first = root.querySelector('.cover .btns');
+  body.classList.toggle('has-dock', !!d);
+  if (d && first && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { d.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(first);
+};
+const show = p => { root.innerHTML = header(p) + `<main>${pages[p]()}</main>` + footer(p); dock(); };
 if (oneFile) {
   const go = () => { const p = location.hash.slice(1); if (pages[p]) { show(p); scrollTo(0, 0); } else if (!root.innerHTML) show('home'); };
   addEventListener('hashchange', go); go();
 } else show(body.dataset.page);
-root.addEventListener('click', e => {
+const copy = async s => {
+  try { await navigator.clipboard.writeText(s); return true; } catch {
+    const i = document.createElement('textarea'); i.value = s; i.style.cssText = 'position:fixed;opacity:0'; body.append(i); i.select();
+    const ok = document.execCommand('copy'); i.remove(); return ok;
+  }
+};
+root.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { const old = c.textContent; c.textContent = await copy(c.dataset.copy) ? 'Скопировано' : 'Не вышло, выдели текст'; setTimeout(() => { c.textContent = old; }, 2000); return; }
   const a = e.target.closest('[data-scroll]');
   if (a) { e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 });
