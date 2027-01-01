@@ -16,10 +16,21 @@ const btn = (link, text, wait, cls = '') => safe(link)
 // Что показывать после квеста: анкета закрывается сама в срок из content.js
 const now = Date.now(), after = d => d && now >= Date.parse(d);
 const closed = after(S['квест']['анкета_закрыть']), over = after(S['квест']['розыгрыш_прошёл']);
-const form = (cls = '') => closed ? '<span class="btn off">Анкета закрыта</span>' : btn(S['квест']['анкета'], 'Заполнить анкету', 'Анкета скоро откроется', cls);
+// Закрыто до времени из content.js. Открываем, когда срок настал по часам устройства или по часам сервера
+let serverTime = 0, points = [];
+const openAt = Date.parse(S['квест']['открытие'] || '') || 0, isOpen = () => Date.now() >= openAt || serverTime >= openAt;
+let opened = false;
+const unlock = () => {
+  const Q = S['квест'];
+  if (Q['закрыто']) Object.assign(Q, JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(Q['закрыто']), c => c.charCodeAt(0)))));
+  // Точки для карты: название, адрес, координаты
+  points = Q['храмы'].map(([n, a, c]) => ({ n, a, c: String(c || '').split(',').map(Number) })).filter(p => p.c.length === 2 && p.c.every(Number.isFinite));
+  opened = true;
+};
+if (isOpen()) unlock();
+const timer = () => `<div class="timer" role="timer" aria-label="До открытия карты">${['дней', 'часов', 'минут', 'секунд'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>`;
+const form = (cls = '') => !opened ? `<span class="btn off">Анкета откроется ${t(S['квест']['открытие_когда'])}</span>` : closed ? '<span class="btn off">Анкета закрыта</span>' : btn(S['квест']['анкета'], 'Заполнить анкету', 'Анкета скоро откроется', cls);
 const onMap = q => `https://yandex.ru/maps/?text=${encodeURIComponent(q)}`;
-// Точки для карты: название, адрес, координаты
-const points = S['квест']['храмы'].map(([n, a, c]) => ({ n, a, c: String(c || '').split(',').map(Number) })).filter(p => p.c.length === 2 && p.c.every(Number.isFinite));
 const telHref = s => 'tel:' + esc(String(s).replace(/[^+\d]/g, ''));
 
 // Звезда колядовщиков: знак сайта
@@ -65,23 +76,24 @@ ${strip(G['лента'])}
   quest: () => `<section class="cover${Q['фото'].endsWith('.svg') ? ' scene' : ''}">${img(Q['фото'], 'Псков, вид на кремль', false)}<div><div class="in"><h1>${t(Q['название'])}</h1>
 <div class="when">${t(Q['дата'])}, ${t(Q['время'])}</div><p>${t(Q['лид'])}</p>
 ${closed ? `<p class="done"><b>${over ? 'Квест завершён, спасибо всем!' : 'Квест завершён'}</b>${over ? '' : `<br>${t(Q['розыгрыш'])}`}</p><div class="btns"><a class="btn" href="${url('festival')}">О фестивале</a></div>`
-  : `<div class="btns"><a class="btn" href="#map" data-scroll="map">Карта и адреса</a>${form('line')}</div>`}${Q['автор_фото'] ? `<small>Фото: ${t(Q['автор_фото'])}</small>` : ''}</div></div></section>
+  : opened ? `<div class="btns"><a class="btn" href="#map" data-scroll="map">Карта и адреса</a>${form('line')}</div>` : `<p class="till">Карта и анкета откроются ${t(Q['открытие_когда'])}</p>${timer()}`}${Q['автор_фото'] ? `<small>Фото: ${t(Q['автор_фото'])}</small>` : ''}</div></div></section>
 <section class="sec"><div class="in"><h2>Как играть</h2><ol class="steps">${Q['шаги'].map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join('')}</ol><div class="tagrow"><div class="tag">${t(Q['хештег'])}</div><button class="btn copy" type="button" data-copy="${esc(Q['хештег'])}">Скопировать хештег</button></div></div></section>
 <div class="pics">${img('vertep-night.webp', 'Вертеп у входа в храм вечером')}${img('vertep-day.webp', 'Вертеп рядом с храмом')}${img('vertep-in.webp', 'Вертеп под ёлкой внутри храма')}</div>
-<section class="sec frost" id="map"><div class="in two"><div><h2>Где искать</h2><p>${Q['храмы'].length ? t(Q['храмы_текст']) : 'Порядок любой.'}</p>${Q['храмы'].length && Q['храмы_пометка'] ? `<p>${t(Q['храмы_пометка'])}</p>` : ''}
+<section class="sec frost" id="map"><div class="in two"><div><h2>Где искать</h2><p>${!opened ? 'Вертепы ждут тебя у храмов Пскова. Адреса пока в секрете.' : Q['храмы'].length ? t(Q['храмы_текст']) : 'Порядок любой.'}</p>${Q['храмы'].length && Q['храмы_пометка'] ? `<p>${t(Q['храмы_пометка'])}</p>` : ''}
 ${safe(Q['карта']) ? `<div class="btns">${btn(Q['карта'], 'Открыть карту', '')}</div>` : ''}
 ${points.length ? '<div class="mapbox"><div id="points" role="region" aria-label="Карта с храмами"></div><p class="touch">Двигай карту двумя пальцами. Нажми на звезду, чтобы увидеть адрес.</p></div>' : ''}</div>
 ${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><div><b>${t(n)}</b>${t(a).replace(/ (?=[^ ]*$)/, '&nbsp;')}</div><a class="btn line" href="${esc(onMap('Псков, ' + a))}" target="_blank" rel="noopener" aria-label="${plain(n)} на карте">На карте</a></li>`).join('')}</ul>`
+    : !opened ? `<div class="empty"><h3>Карта и адреса откроются ${t(Q['открытие_когда'])}</h3>${timer()}<p>Страница обновится сама.</p></div>`
     : `<div class="empty"><h3>Карта появится ${t(Q['карта_когда'])}</h3><p>Здесь будут все точки и адреса. Загляни накануне квеста.</p></div>`}
-${Q['телефоны_на_маршруте'].length || safe(Q['вк_дежурный']) ? `<div class="help"><div><h3>Не нашёл вертеп?</h3><p>Свяжись с нами, подскажем.</p></div><div class="btns">${Q['телефоны_на_маршруте'].map(n => `<a class="btn" href="${telHref(n)}" aria-label="Позвонить ${esc(n)}">${esc(n).replace(/ /g, '&nbsp;').replace(/-/g, '&#8209;')}</a>`).join('')}${safe(Q['вк_дежурный']) ? `<a class="btn line" href="${safe(Q['вк_дежурный'])}" target="_blank" rel="noopener">Мы в ВК</a>` : ''}</div></div>` : ''}</div></section>
+${opened && (Q['телефоны_на_маршруте'].length || safe(Q['вк_дежурный'])) ? `<div class="help"><div><h3>Не нашёл вертеп?</h3><p>Свяжись с нами, подскажем.</p></div><div class="btns">${Q['телефоны_на_маршруте'].map(n => `<a class="btn" href="${telHref(n)}" aria-label="Позвонить ${esc(n)}">${esc(n).replace(/ /g, '&nbsp;').replace(/-/g, '&#8209;')}</a>`).join('')}${safe(Q['вк_дежурный']) ? `<a class="btn line" href="${safe(Q['вк_дежурный'])}" target="_blank" rel="noopener">Мы в ВК</a>` : ''}</div></div>` : ''}</div></section>
 <section class="sec dark"><div class="in prize"><h2>Что можно получить</h2>
 <div><h3>${t(Q['подарки'])}</h3><p>${t(Q['подарки_текст'])}</p></div>
 <div><h3>${t(Q['суперпризы_заголовок'])}</h3><p>${t(Q['розыгрыш'])}</p>
 <ul class="more">${Q['суперпризы'].map(([n, s, pic]) => `<li>${img(pic, n)}<h4>${t(n)}</h4><b>${t(s)}</b></li>`).join('')}</ul></div>
 <div><p>Анкету принимаем до: <b>${t(Q['анкета_до'])}</b></p><div class="btns">${form()}<a class="btn line" href="${url('festival')}">О фестивале</a></div></div></div></section>
-<section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b]) => `<details><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join('')}</div></div></section>
+<section class="sec"><div class="in two"><div><h2>Частые вопросы</h2></div><div>${Q['вопросы'].map(([a, b, before]) => `<details><summary>${t(a)}</summary><p>${t(!opened && before || b)}</p></details>`).join('')}</div></div></section>
 ${next('festival', F)}
-${closed ? '' : `<div class="dock" hidden><div>${safe(Q['карта']) ? btn(Q['карта'], 'Карта', '') : '<a class="btn" href="#map" data-scroll="map">Карта</a>'}${form('line')}</div></div>`}`,
+${closed || !opened ? '' : `<div class="dock" hidden><div>${safe(Q['карта']) ? btn(Q['карта'], 'Карта', '') : '<a class="btn" href="#map" data-scroll="map">Карта</a>'}${form('line')}</div></div>`}`,
 
   festival: () => `<section class="split red"><div><h1>${t(F['название'])}</h1><div class="when">${t(F['дата'])}, ${t(F['время'])}<br>${t(F['место'])}</div><p>${t(F['лид'])}</p>
 <div class="btns"><a class="btn" href="#program" data-scroll="program">Программа</a><a class="btn line" href="#place" data-scroll="place">Как найти</a></div></div>${img(F['фото'], 'Ансамбль Селиверстовы с гуслями', false)}</section>
@@ -133,6 +145,25 @@ if (oneFile) {
   const go = () => { const p = location.hash.slice(1); if (pages[p]) { show(p); scrollTo(0, 0); } else if (!root.innerHTML) show('home'); };
   addEventListener('hashchange', go); go();
 } else show(body.dataset.page);
+// Таймер до открытия. Тик раз в секунду и при возвращении на вкладку
+if (!opened) {
+  let clock;
+  const tick = () => {
+    if (isOpen()) {
+      clearInterval(clock); removeEventListener('visibilitychange', wake, true); unlock();
+      const y = scrollY; show(oneFile ? (pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home') : body.dataset.page); scrollTo(0, y); return;
+    }
+    const s = Math.ceil((openAt - Date.now()) / 1000), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    const word = (n, a) => a[n % 100 > 10 && n % 100 < 15 ? 2 : n % 10 === 1 ? 0 : n % 10 > 1 && n % 10 < 5 ? 1 : 2];
+    const names = [['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
+    root.querySelectorAll('.timer').forEach(e => [...e.children].forEach((d, i) => { d.firstChild.textContent = String(v[i]).padStart(2, '0'); d.lastChild.textContent = word(v[i], names[i]); }));
+  };
+  // Если часы на телефоне отстают, верим серверу
+  const ask = () => fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => { serverTime = Date.parse(r.headers.get('date')) || 0; tick(); }).catch(() => {});
+  const wake = () => { if (!document.hidden && !opened) { tick(); if (!opened) ask(); } };
+  clock = setInterval(tick, 1000); addEventListener('visibilitychange', wake, true); tick(); if (!opened) ask();
+  setInterval(() => { if (!opened && !document.hidden) ask(); }, 60000);
+}
 const copy = async s => {
   try { await navigator.clipboard.writeText(s); return true; } catch {
     const i = document.createElement('textarea'); i.value = s; i.style.cssText = 'position:fixed;opacity:0'; body.append(i); i.select();

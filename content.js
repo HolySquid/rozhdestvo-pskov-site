@@ -36,7 +36,7 @@ window.SITE = {
     "фото": "pskov.webp",             // рисунок вместо фото: "quest-hero.svg"
     "автор_фото": "",                  // если автор просит подпись, впишите имя
 
-    "анкета": "https://forms.yandex.ru/cloud/6b2d8c63aeb352ac3b0ccfef/",                 // ссылка на анкету участника
+    "анкета": "",                 // ссылка на анкету участника
     "анкета_до": "4 января, 23:59",
     // Блок «Не нашёл вертеп?»: номера дежурных и ссылка на группу ВК
     "телефоны_на_маршруте": ["+7 909 376-39-76", "+7 993 350-83-18"],
@@ -59,15 +59,12 @@ window.SITE = {
 
     // Храмы: ["Название", "Адрес", "широта, долгота"]. Координаты видны в Яндекс Картах, если найти там адрес.
     // Без координат храм останется в списке, но точки на карте не будет
-    "храмы": [
-      ["Храм Покрова и Рождества Богородицы от Пролома", "ул. Свердлова, 1", "57.805296, 28.333968"],
-      ["Храм Илии Пророка с Луга", "ул. Волкова, 9А", "57.825457, 28.333960"],
-      ["Храм Воскресения Христова со Стадища", "ул. Набат, 4А", "57.826919, 28.327867"],
-      ["Храм Покрова Богородицы от Торга", "ул. Карла Маркса, 36", "57.818070, 28.344322"],
-      ["Храм Петра и Павла с Буя", "ул. Карла Маркса, 2", "57.820196, 28.337674"],
-      ["Храм Успения Богородицы с Полонища", "ул. Георгиевская, 3А", "57.810233, 28.334617"],
-      ["Храм Василия Великого на Горке", "Октябрьский проспект, 5", "57.815265, 28.335708"],
-    ],
+    "храмы": [],
+    // До этого времени (московского) карта, адреса и анкета закрыты, на сайте идёт таймер. Потом всё открывается само.
+    // Открыть раньше: поставьте время в прошлом. Адреса и ссылка на анкету до открытия лежат в "закрыто" в виде кода
+    "открытие": "2027-01-03T19:00:00+03:00",
+    "открытие_когда": "3 января в 19:00",
+    "закрыто": "eyLQsNC90LrQtdGC0LAiOiJodHRwczovL2Zvcm1zLnlhbmRleC5ydS9jbG91ZC82YjJkOGM2M2FlYjM1MmFjM2IwY2NmZWYvIiwi0YXRgNCw0LzRiyI6W1si0KXRgNCw0Lwg0J/QvtC60YDQvtCy0LAg0Lgg0KDQvtC20LTQtdGB0YLQstCwINCR0L7Qs9C+0YDQvtC00LjRhtGLINC+0YIg0J/RgNC+0LvQvtC80LAiLCLRg9C7LiDQodCy0LXRgNC00LvQvtCy0LAsIDEiLCI1Ny44MDUyOTYsIDI4LjMzMzk2OCJdLFsi0KXRgNCw0Lwg0JjQu9C40Lgg0J/RgNC+0YDQvtC60LAg0YEg0JvRg9Cz0LAiLCLRg9C7LiDQktC+0LvQutC+0LLQsCwgOdCQIiwiNTcuODI1NDU3LCAyOC4zMzM5NjAiXSxbItCl0YDQsNC8INCS0L7RgdC60YDQtdGB0LXQvdC40Y8g0KXRgNC40YHRgtC+0LLQsCDRgdC+INCh0YLQsNC00LjRidCwIiwi0YPQuy4g0J3QsNCx0LDRgiwgNNCQIiwiNTcuODI2OTE5LCAyOC4zMjc4NjciXSxbItCl0YDQsNC8INCf0L7QutGA0L7QstCwINCR0L7Qs9C+0YDQvtC00LjRhtGLINC+0YIg0KLQvtGA0LPQsCIsItGD0LsuINCa0LDRgNC70LAg0JzQsNGA0LrRgdCwLCAzNiIsIjU3LjgxODA3MCwgMjguMzQ0MzIyIl0sWyLQpdGA0LDQvCDQn9C10YLRgNCwINC4INCf0LDQstC70LAg0YEg0JHRg9GPIiwi0YPQuy4g0JrQsNGA0LvQsCDQnNCw0YDQutGB0LAsIDIiLCI1Ny44MjAxOTYsIDI4LjMzNzY3NCJdLFsi0KXRgNCw0Lwg0KPRgdC/0LXQvdC40Y8g0JHQvtCz0L7RgNC+0LTQuNGG0Ysg0YEg0J/QvtC70L7QvdC40YnQsCIsItGD0LsuINCT0LXQvtGA0LPQuNC10LLRgdC60LDRjywgM9CQIiwiNTcuODEwMjMzLCAyOC4zMzQ2MTciXSxbItCl0YDQsNC8INCS0LDRgdC40LvQuNGPINCS0LXQu9C40LrQvtCz0L4g0L3QsCDQk9C+0YDQutC1Iiwi0J7QutGC0Y/QsdGA0YzRgdC60LjQuSDQv9GA0L7RgdC/0LXQutGCLCA1IiwiNTcuODE1MjY1LCAyOC4zMzU3MDgiXV19",
     // Текст рядом со списком. Пометка выводится вторым абзацем, пустые кавычки её убирают
     "храмы_текст": "Вертепы ждут тебя у этих храмов. Начни с любого и обойди все.",
     "храмы_пометка": "",
@@ -84,7 +81,7 @@ window.SITE = {
       ["Нужно ли быть верующим?", "Нет. Это городской квест, он открыт для всех. Не важно, знаешь ты, что такое пост и литургия, или слышишь эти слова впервые. Просто приходи."],
       ["Можно прийти одному?", "Да, весь маршрут можно пройти в одиночку. Компания не нужна, но с друзьями тоже можно."],
       ["Что такое вертеп?", "Это сцена Рождества: пещера или хлев, где лежит младенец Христос, рядом Мария, Иосиф, пастухи и волхвы. Перед праздником вертепы ставят у храмов и внутри них."],
-      ["Куда идти?", "Карта и список храмов есть на этой странице. Кнопка «На карте» откроет нужный адрес в Яндекс Картах."],
+      ["Куда идти?", "Карта и список храмов есть на этой странице. Кнопка «На карте» откроет нужный адрес в Яндекс Картах.", "Карта и адреса храмов откроются на этой странице 3 января в 19:00."],
     ],
   },
 
