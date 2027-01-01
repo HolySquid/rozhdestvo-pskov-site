@@ -153,10 +153,13 @@ if (metrika && /(^|\.)slovo-pskov\.ru$/.test(location.hostname)) {
   window.ym.l = Date.now();
   const s = document.createElement('script'); s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + metrika; document.head.append(s);
   window.ym(+metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  // Цели: anketa, karta, phone, vk. Карта засчитывается за кнопки «Карта», звезду на карте, «На карте» и «Как пройти»
+  // true в конце: карта не пропускает нажатия дальше, поэтому ловим их первыми
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]'); if (!a) return;
-    const h = a.getAttribute('href'), goal = h === safe(S['квест']['анкета']) ? 'anketa' : h === safe(S['квест']['карта']) ? 'karta' : h.startsWith('tel:') ? 'phone' : h === safe(S['контакты']['вк']) ? 'vk' : '';
+    const a = e.target.closest('a[href]'), h = a ? a.getAttribute('href') : '', same = u => !!u && h === u;
+    const goal = same(safe(S['квест']['анкета'])) ? 'anketa' : same(safe(S['контакты']['вк'])) ? 'vk' : h.startsWith('tel:') ? 'phone'
+      : same(safe(S['квест']['карта'])) || e.target.closest('[data-scroll="map"], #map .pin, #map a[href*="yandex.ru/maps"]') ? 'karta' : '';
     if (goal) window.ym(+metrika, 'reachGoal', goal);
-  });
+  }, true);
 }
 }
