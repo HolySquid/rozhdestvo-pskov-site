@@ -194,10 +194,8 @@ footer a{display:inline-flex;align-items:center;min-height:48px}
 #points{height:clamp(400px,62vh,480px);isolation:isolate;background:#d5def0;font:inherit}
 #points .leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
 .touch{display:none;font-size:15px;color:var(--soft);margin-top:8px}@media (pointer:coarse){.touch{display:block}}
-.pin,.num{display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font:700 17px/1 Golos,system-ui,sans-serif;font-style:normal}
-.pin{border:3px solid #fff;box-shadow:0 2px 8px #172b5a80}.pin:focus-visible{outline:3px solid var(--night);outline-offset:2px}
-.num{flex:none;width:32px;height:32px}.churches li>div{flex:1}
+.pin{display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 2px 8px #172b5a80}.pin svg{width:38px;height:38px}
+.pin:focus-visible{outline:3px solid var(--night);outline-offset:2px}
 #points .leaflet-popup-content-wrapper{border-radius:4px}#points .leaflet-popup-content{margin:16px;font-size:16px;line-height:1.4;display:grid;gap:8px;justify-items:start}
 #points .leaflet-popup-content .btn{min-height:44px;padding:8px 18px;color:var(--ink)}
 #points .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px;color:var(--ink)}
-.pin b{font-weight:inherit}

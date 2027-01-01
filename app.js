@@ -18,8 +18,8 @@ const now = Date.now(), after = d => d && now >= Date.parse(d);
 const closed = after(S['квест']['анкета_закрыть']), over = after(S['квест']['розыгрыш_прошёл']);
 const form = (cls = '') => closed ? '<span class="btn off">Анкета закрыта</span>' : btn(S['квест']['анкета'], 'Заполнить анкету', 'Анкета скоро откроется', cls);
 const onMap = q => `https://yandex.ru/maps/?text=${encodeURIComponent(q)}`;
-// Точки для карты: номер в списке, название, адрес, координаты
-const points = S['квест']['храмы'].map(([n, a, c], i) => ({ i: i + 1, n, a, c: String(c || '').split(',').map(Number) })).filter(p => p.c.length === 2 && p.c.every(Number.isFinite));
+// Точки для карты: название, адрес, координаты
+const points = S['квест']['храмы'].map(([n, a, c]) => ({ n, a, c: String(c || '').split(',').map(Number) })).filter(p => p.c.length === 2 && p.c.every(Number.isFinite));
 const telHref = s => 'tel:' + esc(String(s).replace(/[^+\d]/g, ''));
 
 // Звезда колядовщиков: знак сайта
@@ -70,8 +70,8 @@ ${closed ? `<p class="done"><b>${over ? 'Квест завершён, спаси
 <div class="pics">${img('vertep-night.webp', 'Вертеп у входа в храм вечером')}${img('vertep-day.webp', 'Вертеп рядом с храмом')}${img('vertep-in.webp', 'Вертеп под ёлкой внутри храма')}</div>
 <section class="sec frost" id="map"><div class="in two"><div><h2>Где искать</h2><p>${Q['храмы'].length ? t(Q['храмы_текст']) : 'Порядок любой.'}</p>${Q['храмы'].length && Q['храмы_пометка'] ? `<p>${t(Q['храмы_пометка'])}</p>` : ''}
 ${safe(Q['карта']) ? `<div class="btns">${btn(Q['карта'], 'Открыть карту', '')}</div>` : ''}
-${points.length ? '<div class="mapbox"><div id="points" role="region" aria-label="Карта с храмами"></div><p class="touch">Двигай карту двумя пальцами. Нажми на номер, чтобы увидеть адрес.</p></div>' : ''}</div>
-${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a], i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><div><b>${t(n)}</b>${t(a).replace(/ (?=[^ ]*$)/, '&nbsp;')}</div><a class="btn line" href="${esc(onMap('Псков, ' + a))}" target="_blank" rel="noopener" aria-label="${plain(n)} на карте">На карте</a></li>`).join('')}</ul>`
+${points.length ? '<div class="mapbox"><div id="points" role="region" aria-label="Карта с храмами"></div><p class="touch">Двигай карту двумя пальцами. Нажми на звезду, чтобы увидеть адрес.</p></div>' : ''}</div>
+${Q['храмы'].length ? `<ul class="churches">${Q['храмы'].map(([n, a]) => `<li><div><b>${t(n)}</b>${t(a).replace(/ (?=[^ ]*$)/, '&nbsp;')}</div><a class="btn line" href="${esc(onMap('Псков, ' + a))}" target="_blank" rel="noopener" aria-label="${plain(n)} на карте">На карте</a></li>`).join('')}</ul>`
     : `<div class="empty"><h3>Карта появится ${t(Q['карта_когда'])}</h3><p>Здесь будут все точки и адреса. Загляни накануне квеста.</p></div>`}
 ${Q['телефоны_на_маршруте'].length || safe(Q['вк_дежурный']) ? `<div class="help"><div><h3>Не нашёл вертеп?</h3><p>Свяжись с нами, подскажем.</p></div><div class="btns">${Q['телефоны_на_маршруте'].map(n => `<a class="btn" href="${telHref(n)}" aria-label="Позвонить ${esc(n)}">${esc(n).replace(/ /g, '&nbsp;').replace(/-/g, '&#8209;')}</a>`).join('')}${safe(Q['вк_дежурный']) ? `<a class="btn line" href="${safe(Q['вк_дежурный'])}" target="_blank" rel="noopener">Мы в ВК</a>` : ''}</div></div>` : ''}</div></section>
 <section class="sec dark"><div class="in prize"><h2>Что можно получить</h2>
@@ -112,7 +112,7 @@ const drawMap = el => {
   let ok = false, bad = 0;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
     .on('tileload', () => { ok = true; }).on('tileerror', () => { if (!ok && ++bad > 3) el.parentNode.hidden = true; }).addTo(m);
-  points.forEach(p => L.marker(p.c, { title: p.n, alt: `${p.i}. ${p.n}`, icon: L.divIcon({ className: 'pin', html: `<b>${p.i}</b>`, iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -16] }) })
+  points.forEach(p => L.marker(p.c, { title: p.n, alt: p.n, icon: L.divIcon({ className: 'pin', html: star, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -16] }) })
     .bindPopup(`<b>${t(p.n)}</b><span>${t(p.a)}</span><a class="btn" href="https://yandex.ru/maps/?rtext=~${p.c.join(',')}&amp;rtt=pd" target="_blank" rel="noopener">Как пройти</a>`, { minWidth: 200, maxWidth: 230 }).addTo(m));
 };
 const mapSoon = () => {
