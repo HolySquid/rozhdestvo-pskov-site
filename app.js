@@ -112,7 +112,7 @@ const root = document.getElementById('app');
 const dock = () => {
   const d = root.querySelector('.dock'), first = root.querySelector('.cover .btns');
   body.classList.toggle('has-dock', !!d);
-  if (d && first && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { d.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(first);
+  if (d && first && 'IntersectionObserver' in window) new IntersectionObserver(es => { const e = es[es.length - 1]; d.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(first);
 };
 // Карта с храмами: грузится, когда до неё долистали. Если подложка недоступна, карта прячется, список остаётся
 const drawMap = el => {
@@ -138,7 +138,7 @@ const mapSoon = () => {
     document.head.prepend(c);
   };
   if (!('IntersectionObserver' in window)) return load();
-  const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '600px' }); o.observe(el);
+  const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '600px' }); o.observe(el);
 };
 const show = p => { root.innerHTML = header(p) + `<main>${pages[p]()}</main>` + footer(p); dock(); mapSoon(); };
 if (oneFile) {
